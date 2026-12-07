@@ -15,6 +15,7 @@ import bang.svga.player.events.RNSvgaOnPercentageEvent;
 
 public class RCTSVGAImageView extends SVGAImageView {
     protected String currentState;
+
     public RCTSVGAImageView(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
         this.setCallback(new SVGACallback() {
@@ -22,50 +23,35 @@ public class RCTSVGAImageView extends SVGAImageView {
             @Override
             public void onStep(int frame, double percentage) {
                 ReactContext reactContext = (ReactContext) getContext();
-                if (!reactContext.hasActiveReactInstance()) {
-                    return;
-                }
                 int id = getId();
                 EventDispatcher dispatcher =
                         UIManagerHelper.getEventDispatcherForReactTag(reactContext, id);
-                int surfaceId = UIManagerHelper.getSurfaceId(reactContext);
                 if (dispatcher != null) {
-                    dispatcher.dispatchEvent(
-                            new RNSvgaOnFrameEvent(surfaceId, id,  frame)
-                    );
-                    dispatcher.dispatchEvent(
-                            new RNSvgaOnPercentageEvent(surfaceId, id,  percentage)
-                    );
+                    int surfaceId = UIManagerHelper.getSurfaceId(reactContext);
+                    dispatcher.dispatchEvent(new RNSvgaOnFrameEvent(surfaceId, id, frame));
+                    dispatcher.dispatchEvent(new RNSvgaOnPercentageEvent(surfaceId, id, percentage));
                 }
             }
 
             @Override
             public void onRepeat() {
-
             }
 
             @Override
             public void onPause() {
-
             }
 
             @Override
             public void onFinished() {
                 ReactContext reactContext = (ReactContext) getContext();
-                if (!reactContext.hasActiveReactInstance()) {
-                    return;
-                }
                 int id = getId();
                 EventDispatcher dispatcher =
                         UIManagerHelper.getEventDispatcherForReactTag(reactContext, id);
-                int surfaceId = UIManagerHelper.getSurfaceId(reactContext);
                 if (dispatcher != null) {
-                    dispatcher.dispatchEvent(
-                            new RNSvgaOnFinishedEvent(surfaceId, id)
-                    );
+                    int surfaceId = UIManagerHelper.getSurfaceId(reactContext);
+                    dispatcher.dispatchEvent(new RNSvgaOnFinishedEvent(surfaceId, id));
                 }
             }
         });
     }
-
 }

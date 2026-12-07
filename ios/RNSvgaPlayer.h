@@ -1,5 +1,5 @@
-#import <React/RCTViewManager.h>
+#import <React/RCTViewComponentView.h>
+#import <UIKit/UIKit.h>
 
-@interface RNSvgaPlayer : RCTViewManager
-
+@interface RNSvgaPlayer : RCTViewComponentView
 @end
