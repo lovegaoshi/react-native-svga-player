@@ -109,6 +109,7 @@ afterEvaluate { project ->
     tasks.register('androidSourcesJar', Jar) {
         from android.sourceSets.main.java.srcDirs
         include '**/*.java'
+        include '**/*.kt'
     }
 
     android.libraryVariants.configureEach { variant ->
