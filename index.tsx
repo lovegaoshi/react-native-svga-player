@@ -1,116 +1,102 @@
 import React from 'react'
-import { requireNativeComponent, Platform, ViewProps } from 'react-native'
-const RNSvgaPlayer = requireNativeComponent('RNSvgaPlayer')
+import { ViewProps } from 'react-native'
+import RNSvgaPlayerNative, {
+  Commands,
+} from './src/RNSvgaPlayerNativeComponent'
 
-interface SVGAPlayerProps extends ViewProps {
+export interface SVGAPlayerProps extends ViewProps {
   onFinished?: () => void
   onFrame?: (value: number) => void
   onPercentage?: (value: number) => void
   source: string
+  loops?: number
+  clearsAfterStop?: boolean
 }
+
 interface SVGAPlayerState {
-  source: string
-  toFrame: number
-  currentState: string
-  toPercentage: number
+  source?: string
 }
+
 export default class SVGAPlayer extends React.Component<
   SVGAPlayerProps,
   SVGAPlayerState
 > {
+  private nativeRef = React.createRef<React.ElementRef<typeof RNSvgaPlayerNative>>()
+
   constructor(props: Readonly<SVGAPlayerProps>) {
     super(props)
-    this.state = {} as any
+    this.state = {}
   }
+
+  private getRef() {
+    return this.nativeRef.current as any
+  }
+
   load(source: string) {
-    this.setState({
-      source,
-    })
+    this.setState({ source })
   }
+
   startAnimation() {
-    this.setState({
-      currentState: 'start',
-    })
+    const ref = this.getRef()
+    if (ref) Commands.startAnimation(ref)
   }
+
   pauseAnimation() {
-    this.setState({
-      currentState: 'pause',
-    })
+    const ref = this.getRef()
+    if (ref) Commands.pauseAnimation(ref)
   }
+
   stopAnimation() {
-    this.setState({
-      currentState: 'stop',
-    })
+    const ref = this.getRef()
+    if (ref) Commands.stopAnimation(ref)
   }
-  stepToFrame(toFrame: any, andPlay: boolean) {
-    this.setState(
-      {
-        currentState: andPlay === true ? 'play' : 'pause',
-        toFrame: -1,
-      },
-      () => {
-        this.setState({
-          toFrame,
-        })
-      }
-    )
+
+  stepToFrame(toFrame: number, andPlay: boolean) {
+    const ref = this.getRef()
+    if (ref) Commands.stepToFrame(ref, toFrame, andPlay)
   }
-  stepToPercentage(toPercentage: any, andPlay: boolean) {
-    this.setState(
-      {
-        currentState: andPlay === true ? 'play' : 'pause',
-        toPercentage: -1,
-      },
-      () => {
-        this.setState({
-          toPercentage,
-        })
-      }
-    )
+
+  stepToPercentage(toPercentage: number, andPlay: boolean) {
+    const ref = this.getRef()
+    if (ref) Commands.stepToPercentage(ref, toPercentage, andPlay)
   }
+
   componentWillUnmount() {
-    this.stopAnimation()
+    const ref = this.getRef()
+    if (ref) {
+      try {
+        Commands.stopAnimation(ref)
+      } catch (e) {
+        // noop
+      }
+    }
   }
+
   render() {
-    if (!this.props.source) {
+    if (!this.props.source && !this.state.source) {
       return null
     }
-    let eventListeners: any = {}
-    if (Platform.OS === 'android') {
-      eventListeners.onChange = (event: {
-        nativeEvent: { value?: any; action?: any }
-      }) => {
-        const { action } = event.nativeEvent
-        if (action === 'onFinished') {
-          if (typeof this.props.onFinished === 'function') {
-            this.props.onFinished()
-          }
-        } else if (action === 'onFrame') {
-          if (typeof this.props.onFrame === 'function') {
-            this.props.onFrame(event.nativeEvent.value)
-          }
-        } else if (action === 'onPercentage') {
-          if (typeof this.props.onPercentage === 'function') {
-            this.props.onPercentage(event.nativeEvent.value)
-          }
+
+    const { onFinished, onFrame, onPercentage, source, ...rest } = this.props
+
+    return (
+      <RNSvgaPlayerNative
+        ref={this.nativeRef}
+        {...rest}
+        source={this.state.source ?? source}
+        onFinished={onFinished ? (_e: any) => onFinished() : undefined}
+        onFrame={
+          onFrame
+            ? (e: any) => onFrame((e?.nativeEvent?.value as number) ?? 0)
+            : undefined
         }
-      }
-    } else if (Platform.OS === 'ios') {
-      if (typeof this.props.onFrame === 'function') {
-        eventListeners.onFrame = (event: {
-          nativeEvent: { value: number }
-        }) => {
-          this.props.onFrame!(event.nativeEvent.value)
+        onPercentage={
+          onPercentage
+            ? (e: any) =>
+                onPercentage((e?.nativeEvent?.value as number) ?? 0)
+            : undefined
         }
-      }
-      if (typeof this.props.onPercentage === 'function') {
-        eventListeners.onPercentage = (event: {
-          nativeEvent: { value: number }
-        }) => {
-          this.props.onPercentage!(event.nativeEvent.value)
-        }
-      }
-    }
-    return <RNSvgaPlayer {...this.props} {...this.state} {...eventListeners} />
+      />
+    )
   }
 }

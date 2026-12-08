@@ -16,6 +16,11 @@ export default () => {
     <View>
       <ScrollView showsVerticalScrollIndicator={false}>
         <Text style={styles.welcome}>Svga</Text>
+
+          <RNSvgaPlayer
+            style={{width: 200, height: 200}}
+            source={`https://i0.hdslb.com/bfs/garb/item/12e319ce1495e13d3ec62653c3fe8529a8adc9ab.bin`}
+          />
         <View style={styles.container}>
           {files.map(f => (
             <View
