@@ -31,37 +31,37 @@ android {
     if (agpVersion.tokenize('.')[0].toInteger() >= 7) {
       namespace "bang.svga.player"
     }
-    compileSdkVersion safeExtGet('compileSdkVersion', DEFAULT_COMPILE_SDK_VERSION)
+    compileSdk safeExtGet('compileSdkVersion', DEFAULT_COMPILE_SDK_VERSION)
     buildToolsVersion safeExtGet('buildToolsVersion', DEFAULT_BUILD_TOOLS_VERSION)
     defaultConfig {
-        minSdkVersion safeExtGet('minSdkVersion', DEFAULT_MIN_SDK_VERSION)
-        targetSdkVersion safeExtGet('targetSdkVersion', DEFAULT_TARGET_SDK_VERSION)
+        minSdk safeExtGet('minSdkVersion', DEFAULT_MIN_SDK_VERSION)
+        targetSdk safeExtGet('targetSdkVersion', DEFAULT_TARGET_SDK_VERSION)
         versionCode 1
         versionName "1.0"
     }
-    lintOptions {
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint {
         abortOnError false
     }
-    kotlinOptions {
-        jvmTarget = '17'
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 
 repositories {
-    mavenLocal()
-    maven {
-        url "$rootDir/../node_modules/react-native/android"
-    }
-    maven {
-        url "$rootDir/../node_modules/jsc-android/dist"
-    }
     google()
     mavenCentral()
     maven { url 'https://jitpack.io' }
 }
 
 dependencies {
-    implementation 'com.facebook.react:react-native:+'
+    implementation 'com.facebook.react:react-android'
     implementation 'com.github.yyued:SVGAPlayer-Android:2.6.1'
     implementation 'androidx.core:core-ktx:1.17.0'
 }

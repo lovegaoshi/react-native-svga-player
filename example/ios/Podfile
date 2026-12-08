@@ -15,6 +15,11 @@ if linkage != nil
 end
 
 target 'example' do
+  # react-native-svga-player is written in Swift and imports SVGAPlayer, which
+  # does not ship a module map. Enable modular headers for it so it can be
+  # imported when building as static libraries.
+  pod 'SVGAPlayer', :modular_headers => true
+
   config = use_native_modules!
 
   use_react_native!(
@@ -36,5 +41,24 @@ target 'example' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+
+    # react_native_post_install only bumps the deployment target of pod targets,
+    # not resource bundle targets such as Protobuf_Privacy (pulled in by
+    # SVGAPlayer). Xcode 26 no longer accepts deployment targets below iOS 15.
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |build_config|
+        current_target = build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] || min_ios_version_supported
+        build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] =
+          [min_ios_version_supported.to_f, current_target.to_f].max.to_s
+
+        # SVGAPlayer 2.5.7 ships Protobuf-generated sources that use
+        # OSAtomicCompareAndSwapPtrBarrier without importing its header. The
+        # newer SDKs no longer expose it implicitly, so include it explicitly.
+        if target.name == 'SVGAPlayer'
+          other_cflags = build_config.build_settings['OTHER_CFLAGS'] || '$(inherited)'
+          build_config.build_settings['OTHER_CFLAGS'] = "#{other_cflags} -include libkern/OSAtomic.h"
+        end
+      end
+    end
   end
 end

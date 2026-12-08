@@ -5,6 +5,8 @@
 #import <react/renderer/components/RNSvgaPlayerSpec/Props.h>
 #import <react/renderer/components/RNSvgaPlayerSpec/RCTComponentViewHelpers.h>
 
+#import <SVGAPlayer/SVGAPlayer.h>
+
 // Swift-generated header name varies by build system/product/module.
 // Support common cases used by CocoaPods/framework/static library builds.
 #if __has_include(<react_native_svga_player/react_native_svga_player-Swift.h>)

@@ -15,6 +15,7 @@ import com.opensource.svgaplayer.SVGAParser;
 import com.opensource.svgaplayer.SVGAVideoEntity;
 
 import java.net.URL;
+import java.util.HashMap;
 import java.util.Map;
 
 public class RNSvgaPlayerManager extends SimpleViewManager<RCTSVGAImageView>
@@ -116,20 +117,20 @@ public class RNSvgaPlayerManager extends SimpleViewManager<RCTSVGAImageView>
 
     @Override
     public Map<String, Object> getExportedCustomBubblingEventTypeConstants() {
-        MapBuilder.Builder<String, Object> builder = MapBuilder.builder();
-        builder.put("onFinished", MapBuilder.of(
+        Map<String, Object> constants = new HashMap<>();
+        constants.put("onFinished", MapBuilder.of(
                 "phasedRegistrationNames",
                 MapBuilder.of("bubbled", "onFinished")));
-        builder.put("onFrame", MapBuilder.of(
+        constants.put("onFrame", MapBuilder.of(
                 "phasedRegistrationNames",
                 MapBuilder.of("bubbled", "onFrame")));
-        builder.put("onPercentage", MapBuilder.of(
+        constants.put("onPercentage", MapBuilder.of(
                 "phasedRegistrationNames",
                 MapBuilder.of("bubbled", "onPercentage")));
         Map<String, Object> base = super.getExportedCustomBubblingEventTypeConstants();
         if (base != null) {
-            builder.putAll(base);
+            constants.putAll(base);
         }
-        return builder.build();
+        return constants;
     }
 }

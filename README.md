@@ -4,6 +4,17 @@
 
 `$ npm install react-native-svga-player --save`
 
+### iOS
+
+The iOS implementation is written in Swift and imports `SVGAPlayer`. When
+building with static libraries (the CocoaPods default), opt `SVGAPlayer` into
+modular headers in your `Podfile` before `use_native_modules!`:
+
+```ruby
+pod 'SVGAPlayer', :modular_headers => true
+```
+
+
 ## Usage
 
 ```javascript
