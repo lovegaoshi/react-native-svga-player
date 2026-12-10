@@ -3103,15 +3103,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react-native@npm:^0.61.15":
-  version: 0.61.23
-  resolution: "@types/react-native@npm:0.61.23"
-  dependencies:
-    "@types/react": "npm:*"
-  checksum: 10c0/bbe6f1b071870626bf40b5d032f58687fed073ec462f2f8f08795bd6ba12017098ea64be16622c8976cc4f22c5a96a8c134512ebf07de4608687801ec862b43c
-  languageName: node
-  linkType: hard
-
 "@types/react-test-renderer@npm:^19.1.0":
   version: 19.3.1
   resolution: "@types/react-test-renderer@npm:19.3.1"
@@ -3131,30 +3122,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react@npm:^16.9.19":
-  version: 16.14.60
-  resolution: "@types/react@npm:16.14.60"
-  dependencies:
-    "@types/prop-types": "npm:*"
-    "@types/scheduler": "npm:^0.16"
-    csstype: "npm:^3.0.2"
-  checksum: 10c0/4cb5d42c00dea95d530ad6a7a72c645aeb06ce6d4773cedfbb9632e53834ee13e8c53c9335202d82060ea4beb1247453dd65d721aaf447e273bd32fb8c524511
-  languageName: node
-  linkType: hard
-
 "@types/react@npm:^19.2.0":
   version: 19.3.3
   resolution: "@types/react@npm:19.3.3"
   dependencies:
     csstype: "npm:^3.2.2"
   checksum: 10c0/b435951e715578f769df747431bcdd95e07b93238008365622b76d46e3ec76235c869d3007b2ea9063c30f05c35dc3baa2d9833bf09c3faf1e548f0e028f79ec
-  languageName: node
-  linkType: hard
-
-"@types/scheduler@npm:^0.16":
-  version: 0.16.8
-  resolution: "@types/scheduler@npm:0.16.8"
-  checksum: 10c0/f86de504945b8fc41b1f391f847444d542e2e4067cf7e5d9bfeb5d2d2393d3203b1161bc0ef3b1e104d828dabfb60baf06e8d2c27e27ff7e8258e6e618d8c4ec
   languageName: node
   linkType: hard
 
@@ -5341,7 +5314,7 @@ __metadata:
     prettier: "npm:2.8.8"
     react: "npm:19.3.0"
     react-native: "npm:0.89.0"
-    react-native-svga-player: "file:../"
+    react-native-svga-player: "portal:../"
     react-test-renderer: "npm:19.3.0"
     typescript: "npm:5.0.4"
   languageName: unknown
@@ -8497,19 +8470,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-svga-player@file:../::locator=example%40workspace%3A.":
-  version: 1.1.0
-  resolution: "react-native-svga-player@file:../#../::hash=5247ac&locator=example%40workspace%3A."
-  dependencies:
-    "@types/react": "npm:^16.9.19"
-    "@types/react-native": "npm:^0.61.15"
-    typescript: "npm:^3.7.5"
+"react-native-svga-player@portal:../::locator=example%40workspace%3A.":
+  version: 0.0.0-use.local
+  resolution: "react-native-svga-player@portal:../::locator=example%40workspace%3A."
   peerDependencies:
     react: ">=16.8.1"
     react-native: ">=0.68.0"
-  checksum: 10c0/6bffc2b5d160e645522bfe6def06afabfa88223a3a27e23e250cb41025369053498409684c17252019a398d2f4b98d4f403335fd987ec09bd236b5e486fea40b
   languageName: node
-  linkType: hard
+  linkType: soft
 
 "react-native@npm:0.89.0":
   version: 0.89.0
@@ -9840,16 +9808,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@npm:^3.7.5":
-  version: 3.9.10
-  resolution: "typescript@npm:3.9.10"
-  bin:
-    tsc: bin/tsc
-    tsserver: bin/tsserver
-  checksum: 10c0/863cc06070fa18a0f9c6a83265fb4922a8b51bf6f2c6760fb0b73865305ce617ea4bc6477381f9f4b7c3a8cb4a455b054f5469e6e41307733fe6a2bd9aae82f8
-  languageName: node
-  linkType: hard
-
 "typescript@patch:typescript@npm%3A5.0.4#optional!builtin<compat/typescript>":
   version: 5.0.4
   resolution: "typescript@patch:typescript@npm%3A5.0.4#optional!builtin<compat/typescript>::version=5.0.4&hash=b5f058"
@@ -9857,16 +9815,6 @@ __metadata:
     tsc: bin/tsc
     tsserver: bin/tsserver
   checksum: 10c0/c3f7b80577bddf6fab202a7925131ac733bfc414aec298c2404afcddc7a6f242cfa8395cf2d48192265052e11a7577c27f6e5fac8d8fe6a6602023c83d6b3292
-  languageName: node
-  linkType: hard
-
-"typescript@patch:typescript@npm%3A^3.7.5#optional!builtin<compat/typescript>":
-  version: 3.9.10
-  resolution: "typescript@patch:typescript@npm%3A3.9.10#optional!builtin<compat/typescript>::version=3.9.10&hash=3bd3d3"
-  bin:
-    tsc: bin/tsc
-    tsserver: bin/tsserver
-  checksum: 10c0/9041fb3886e7d6a560f985227b8c941d17a750f2edccb5f9b3a15a2480574654d9be803ad4a14aabcc2f2553c4d272a25fd698a7c42692f03f66b009fb46883c
   languageName: node
   linkType: hard
 

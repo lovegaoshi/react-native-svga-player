@@ -6,6 +6,13 @@
 //  Copyright © 2016年 UED Center. All rights reserved.
 //
 
+// Vendored for SPM: SwiftPM uses this file as the SVGAPlayer module's
+// umbrella header, so it must also pull in the other public headers
+// (SVGAParser, ...) for Swift consumers — see the imports at the end of
+// this file. `#pragma once` keeps the circular imports in SVGAImageView.h /
+// SVGAContentLayer.h from re-entering this header.
+#pragma once
+
 #import <UIKit/UIKit.h>
 
 @class SVGAVideoEntity, SVGAPlayer;
@@ -53,3 +60,11 @@ typedef void(^SVGAPlayerDynamicDrawingBlock)(CALayer *contentLayer, NSInteger fr
 - (void)clearDynamicObjects;
 
 @end
+
+// Vendored for SPM (see note at the top): the remaining public headers, as
+// in upstream's SVGA.h umbrella. Placed after the SVGAPlayer interface so
+// headers importing this file (SVGAImageView.h) see it fully defined.
+#import "SVGAParser.h"
+#import "SVGAImageView.h"
+#import "SVGAVideoEntity.h"
+#import "SVGAExporter.h"

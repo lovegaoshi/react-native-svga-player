@@ -13,7 +13,7 @@
   "dependencies": {
     "react": "19.3.0",
     "react-native": "0.89.0",
-    "react-native-svga-player": "file:../"
+    "react-native-svga-player": "portal:../"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",

@@ -10,7 +10,7 @@
 #import "SVGAVideoEntity.h"
 #import "Svga.pbobjc.h"
 #import <zlib.h>
-#import <ZipArchive/SSZipArchive.h>
+@import ZipArchive;
 #import <CommonCrypto/CommonDigest.h>
 
 #define ZIP_MAGIC_NUMBER "PK"

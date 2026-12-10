@@ -21,7 +21,7 @@ Pod::Spec.new do |s|
   s.exclude_files = "ios/Vendor/**/*.{h,m,mm}"
   # RNSvgaPlayer.h imports C++ React Native headers, so keep it out of the
   # public module map (Swift/Clang would otherwise try to build it as plain C).
-  s.private_header_files = "ios/RNSvgaPlayer.h"
+  s.private_header_files = ["ios/RNSvgaPlayer/RNSvgaPlayer.h", "ios/RNSvgaPlayer/RNSvgaPlayerImplDecls.h"]
   s.requires_arc = true
 
   s.dependency "SVGAPlayer"

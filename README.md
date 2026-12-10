@@ -47,6 +47,6 @@ This library is implemented as a **Fabric (React Native New Architecture)** comp
 
 - JS spec: `src/RNSvgaPlayerNativeComponent.ts`
 - Android: Fabric view manager + Codegen-generated delegate/interface
-- iOS: thin Objective-C++ Fabric component view (`ios/RNSvgaPlayer.mm`) + Swift implementation (`ios/impl/RNSvgaPlayerImpl.swift`) containing the SVGA loading/playback logic
+- iOS: thin Objective-C++ Fabric component view (`ios/RNSvgaPlayer/RNSvgaPlayer.mm`) + Swift implementation (`ios/impl/RNSvgaPlayerImpl.swift`) containing the SVGA loading/playback logic
 
 > Note: The legacy Paper interop implementation has been removed. Use this package in apps with the New Architecture enabled.
