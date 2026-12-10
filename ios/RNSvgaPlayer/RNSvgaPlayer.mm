@@ -5,7 +5,15 @@
 #import <react/renderer/components/RNSvgaPlayerSpec/Props.h>
 #import <react/renderer/components/RNSvgaPlayerSpec/RCTComponentViewHelpers.h>
 
+// SVGAPlayer is a framework-style module under CocoaPods but a plain
+// source module under Swift Package Manager, where the
+// <SVGAPlayer/SVGAPlayer.h> path does not resolve (and @import is
+// unavailable in ObjC++ without C++ modules).
+#if __has_include(<SVGAPlayer/SVGAPlayer.h>)
 #import <SVGAPlayer/SVGAPlayer.h>
+#elif __has_include("SVGAPlayer.h")
+#import "SVGAPlayer.h"
+#endif
 
 // Swift-generated header name varies by build system/product/module.
 // Support common cases used by CocoaPods/framework/static library builds.
@@ -13,10 +21,18 @@
 #import <react_native_svga_player/react_native_svga_player-Swift.h>
 #elif __has_include("react_native_svga_player-Swift.h")
 #import "react_native_svga_player-Swift.h"
+#elif __has_include(<RNSvgaPlayerImpl/RNSvgaPlayerImpl-Swift.h>)
+#import <RNSvgaPlayerImpl/RNSvgaPlayerImpl-Swift.h>
+#elif __has_include("RNSvgaPlayerImpl-Swift.h")
+#import "RNSvgaPlayerImpl-Swift.h"
 #elif __has_include(<RNSvgaPlayer/RNSvgaPlayer-Swift.h>)
 #import <RNSvgaPlayer/RNSvgaPlayer-Swift.h>
 #elif __has_include("RNSvgaPlayer-Swift.h")
 #import "RNSvgaPlayer-Swift.h"
+#else
+// SwiftPM: the generated header is only reachable via a module map, which
+// ObjC++ cannot import textually — use the manual declarations instead.
+#import "RNSvgaPlayerImplDecls.h"
 #endif
 
 using namespace facebook::react;
