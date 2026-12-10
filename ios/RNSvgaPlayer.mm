@@ -13,6 +13,10 @@
 #import <react_native_svga_player/react_native_svga_player-Swift.h>
 #elif __has_include("react_native_svga_player-Swift.h")
 #import "react_native_svga_player-Swift.h"
+#elif __has_include(<RNSvgaPlayerImpl/RNSvgaPlayerImpl-Swift.h>)
+#import <RNSvgaPlayerImpl/RNSvgaPlayerImpl-Swift.h>
+#elif __has_include("RNSvgaPlayerImpl-Swift.h")
+#import "RNSvgaPlayerImpl-Swift.h"
 #elif __has_include(<RNSvgaPlayer/RNSvgaPlayer-Swift.h>)
 #import <RNSvgaPlayer/RNSvgaPlayer-Swift.h>
 #elif __has_include("RNSvgaPlayer-Swift.h")

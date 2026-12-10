@@ -16,6 +16,9 @@ Pod::Spec.new do |s|
   s.source       = { :git => "https://github.com/bang88/react-native-svga-player.git", :tag => "#{s.version}" }
 
   s.source_files = "ios/**/*.{h,m,mm,swift}"
+  # Vendored SVGAPlayer/Protobuf sources are for SwiftPM only (see
+  # Package.swift); under CocoaPods the SVGAPlayer pod provides them.
+  s.exclude_files = "ios/Vendor/**/*.{h,m,mm}"
   # RNSvgaPlayer.h imports C++ React Native headers, so keep it out of the
   # public module map (Swift/Clang would otherwise try to build it as plain C).
   s.private_header_files = "ios/RNSvgaPlayer.h"
